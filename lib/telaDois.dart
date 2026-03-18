@@ -34,70 +34,79 @@ class TelaDois extends StatelessWidget {
       ),
       backgroundColor: const Color(0xFFE9E9E9),
       body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              Column(
-                children: [
-                  Image.asset(escolhaApp, height: 120, width: 120),
-                  const SizedBox(height: 14),
-                  const Text(
-                    'Escolha do APP',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                  ),
-                ],
-              ),
-              Column(
-                children: [
-                  Image.asset(escolhaJogador, height: 120, width: 120),
-                  const SizedBox(height: 14),
-                  const Text(
-                    'Sua Escolha',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 30),
-                  Image.asset(
-                    imagemResultado(),
-                    width: 170,
-                    fit: BoxFit.contain,
-                  ),
-                  const SizedBox(height: 14),
-                  Text(
-                    'Voce $resultado',
-                    style: const TextStyle(
-                      fontSize: 38,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  ElevatedButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFFF1D1D),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 26,
-                        vertical: 10,
-                      ),
-                    ),
-                    child: const Text(
-                      'Jogar novamente',
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Column(
+                  children: [
+                    Image.asset(escolhaApp, height: 120, width: 120),
+                    const SizedBox(height: 14),
+                    const Text(
+                      'Escolha do APP',
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white,
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+                const SizedBox(height: 40),
+                Column(
+                  children: [
+                    Image.asset(escolhaJogador, height: 120, width: 120),
+                    const SizedBox(height: 14),
+                    const Text(
+                      'Sua Escolha',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 30),
+                    Image.asset(
+                      imagemResultado(),
+                      width: 170,
+                      fit: BoxFit.contain,
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      'Voce $resultado',
+                      style: const TextStyle(
+                        fontSize: 38,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    ElevatedButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFFF1D1D),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 26,
+                          vertical: 10,
+                        ),
+                      ),
+                      child: const Text(
+                        'Jogar novamente',
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
