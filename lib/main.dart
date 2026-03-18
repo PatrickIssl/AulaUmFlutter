@@ -7,19 +7,6 @@ void main() {
   runApp(const MyApp());
 }
 
-enum Jogada { pedra, papel, tesoura }
-
-String imagemDaJogada(Jogada jogada) {
-  switch (jogada) {
-    case Jogada.pedra:
-      return 'assets/images/pedra.png';
-    case Jogada.papel:
-      return 'assets/images/papel.png';
-    case Jogada.tesoura:
-      return 'assets/images/tesoura.png';
-  }
-}
-
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -27,11 +14,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Pedra, Papel, Tesoura',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.red),
-      ),
-      home: const MyHomePage(title: 'Primeira pagina'),
+      title: 'Flutter Demo',
+      home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
   }
 }
@@ -46,45 +30,50 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  final Random _random = Random();
-  Jogada? _escolhaAppPreview;
+  String imagemApp = 'assets/images/padrao.png';
 
-  String _resultadoDaRodada(Jogada jogador, Jogada app) {
-    if (jogador == app) {
-      return 'empatou';
+  final List<String> opcoes = [
+    'assets/images/pedra.png',
+    'assets/images/papel.png',
+    'assets/images/tesoura.png',
+  ];
+
+  void jogar(String escolhaJogador) {
+    Random random = Random();
+    String escolhaDoApp = opcoes[random.nextInt(opcoes.length)];
+    String resultado = 'empatou';
+
+    if (escolhaJogador == escolhaDoApp) {
+      resultado = 'empatou';
+    } else if ((escolhaJogador == 'assets/images/pedra.png' &&
+            escolhaDoApp == 'assets/images/tesoura.png') ||
+        (escolhaJogador == 'assets/images/papel.png' &&
+            escolhaDoApp == 'assets/images/pedra.png') ||
+        (escolhaJogador == 'assets/images/tesoura.png' &&
+            escolhaDoApp == 'assets/images/papel.png')) {
+      resultado = 'venceu';
+    } else {
+      resultado = 'perdeu';
     }
 
-    final jogadorVenceu =
-        (jogador == Jogada.pedra && app == Jogada.tesoura) ||
-        (jogador == Jogada.papel && app == Jogada.pedra) ||
-        (jogador == Jogada.tesoura && app == Jogada.papel);
-
-    return jogadorVenceu ? 'venceu' : 'perdeu';
-  }
-
-  void _jogar(Jogada escolhaJogador) {
-    final escolhaApp = Jogada.values[_random.nextInt(Jogada.values.length)];
-    final resultado = _resultadoDaRodada(escolhaJogador, escolhaApp);
-
     setState(() {
-      _escolhaAppPreview = escolhaApp;
+      imagemApp = escolhaDoApp;
     });
 
-    Navigator.of(context)
-        .push(
-          MaterialPageRoute(
-            builder: (context) => TelaDois(
-              escolhaApp: imagemDaJogada(escolhaApp),
-              escolhaJogador: imagemDaJogada(escolhaJogador),
-              resultado: resultado,
-            ),
-          ),
-        )
-        .then((_) {
-          setState(() {
-            _escolhaAppPreview = null;
-          });
-        });
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => TelaDois(
+          escolhaApp: escolhaDoApp,
+          escolhaJogador: escolhaJogador,
+          resultado: resultado,
+        ),
+      ),
+    ).then((_) {
+      setState(() {
+        imagemApp = 'assets/images/padrao.png';
+      });
+    });
   }
 
   @override
@@ -98,74 +87,55 @@ class _MyHomePageState extends State<MyHomePage> {
         ),
       ),
       backgroundColor: const Color(0xFFE9E9E9),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            _ChoiceCircle(
-              imagePath: _escolhaAppPreview == null
-                  ? 'assets/images/padrao.png'
-                  : imagemDaJogada(_escolhaAppPreview!),
-              size: 120,
-            ),
-            const SizedBox(height: 14),
-            Text(
-              'Escolha do APP',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: Colors.grey.shade900,
-                decoration: TextDecoration.underline,
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              Column(
+                children: [
+                  Image.asset(imagemApp, height: 120, width: 120),
+                  const SizedBox(height: 14),
+                  const Text(
+                    'Escolha do APP',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  ),
+                ],
               ),
-            ),
-            const Spacer(),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                GestureDetector(
-                  onTap: () => _jogar(Jogada.pedra),
-                  child: const _ChoiceCircle(
-                    imagePath: 'assets/images/pedra.png',
-                    size: 86,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  GestureDetector(
+                    onTap: () => jogar('assets/images/pedra.png'),
+                    child: Image.asset(
+                      'assets/images/pedra.png',
+                      height: 86,
+                      width: 86,
+                    ),
                   ),
-                ),
-                GestureDetector(
-                  onTap: () => _jogar(Jogada.papel),
-                  child: const _ChoiceCircle(
-                    imagePath: 'assets/images/papel.png',
-                    size: 86,
+                  GestureDetector(
+                    onTap: () => jogar('assets/images/papel.png'),
+                    child: Image.asset(
+                      'assets/images/papel.png',
+                      height: 86,
+                      width: 86,
+                    ),
                   ),
-                ),
-                GestureDetector(
-                  onTap: () => _jogar(Jogada.tesoura),
-                  child: const _ChoiceCircle(
-                    imagePath: 'assets/images/tesoura.png',
-                    size: 86,
+                  GestureDetector(
+                    onTap: () => jogar('assets/images/tesoura.png'),
+                    child: Image.asset(
+                      'assets/images/tesoura.png',
+                      height: 86,
+                      width: 86,
+                    ),
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 80),
-          ],
+                ],
+              ),
+            ],
+          ),
         ),
       ),
-    );
-  }
-}
-
-class _ChoiceCircle extends StatelessWidget {
-  final String imagePath;
-  final double size;
-
-  const _ChoiceCircle({required this.imagePath, required this.size});
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: size,
-      width: size,
-      child: Image.asset(imagePath, fit: BoxFit.contain),
     );
   }
 }

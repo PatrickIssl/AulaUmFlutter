@@ -12,14 +12,14 @@ class TelaDois extends StatelessWidget {
     required this.resultado,
   });
 
-  String get _imagemResultado {
+  String imagemResultado() {
     if (resultado == 'venceu') {
-      return 'assets/images/icons8-vitoria-48.png';
-    }
-    if (resultado == 'perdeu') {
+      return 'assets/images/icons8-vitória-48.png';
+    } else if (resultado == 'perdeu') {
       return 'assets/images/icons8-perder-48.png';
+    } else {
+      return 'assets/images/icons8-aperto-de-mãos-100.png';
     }
-    return 'assets/images/icons8-aperto-de-maos-100.png';
   }
 
   @override
@@ -34,78 +34,73 @@ class TelaDois extends StatelessWidget {
       ),
       backgroundColor: const Color(0xFFE9E9E9),
       body: Center(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _ChoiceCircle(imagePath: escolhaApp, size: 120),
-                const SizedBox(height: 14),
-                const Text(
-                  'Escolha do APP',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 70),
-                _ChoiceCircle(imagePath: escolhaJogador, size: 120),
-                const SizedBox(height: 14),
-                const Text(
-                  'Sua Escolha',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 50),
-                Image.asset(_imagemResultado, width: 170, fit: BoxFit.contain),
-                const SizedBox(height: 12),
-                Text(
-                  'Voce $resultado',
-                  style: const TextStyle(
-                    fontSize: 38,
-                    fontWeight: FontWeight.bold,
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              Column(
+                children: [
+                  Image.asset(escolhaApp, height: 120, width: 120),
+                  const SizedBox(height: 14),
+                  const Text(
+                    'Escolha do APP',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
-                ),
-                const SizedBox(height: 18),
-                ElevatedButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFFF1D1D),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 26,
-                      vertical: 10,
-                    ),
+                ],
+              ),
+              Column(
+                children: [
+                  Image.asset(escolhaJogador, height: 120, width: 120),
+                  const SizedBox(height: 14),
+                  const Text(
+                    'Sua Escolha',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
-                  child: const Text(
-                    'Jogar novamente',
-                    style: TextStyle(
-                      color: Colors.white,
+                  const SizedBox(height: 30),
+                  Image.asset(
+                    imagemResultado(),
+                    width: 170,
+                    fit: BoxFit.contain,
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    'Voce $resultado',
+                    style: const TextStyle(
+                      fontSize: 38,
                       fontWeight: FontWeight.bold,
-                      fontSize: 20,
                     ),
                   ),
-                ),
-              ],
-            ),
+                  const SizedBox(height: 14),
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFFFF1D1D),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 26,
+                        vertical: 10,
+                      ),
+                    ),
+                    child: const Text(
+                      'Jogar novamente',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
         ),
       ),
-    );
-  }
-}
-
-class _ChoiceCircle extends StatelessWidget {
-  final String imagePath;
-  final double size;
-
-  const _ChoiceCircle({required this.imagePath, required this.size});
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: size,
-      width: size,
-      child: Image.asset(imagePath, fit: BoxFit.contain),
     );
   }
 }
