@@ -105,27 +105,7 @@ class _ChoiceCircle extends StatelessWidget {
     return SizedBox(
       height: size,
       width: size,
-      child: Stack(
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: const Color(0xFFF1F1F1),
-              border: Border.all(color: const Color(0xFFB0B0B0), width: 2),
-            ),
-          ),
-          Positioned(
-            top: size * 0.04,
-            left: size * 0.02,
-            right: size * 0.02,
-            child: Image.asset(
-              imagePath,
-              height: size * 0.62,
-              fit: BoxFit.contain,
-            ),
-          ),
-        ],
-      ),
+      child: Image.asset(imagePath, fit: BoxFit.contain),
     );
   }
 }
