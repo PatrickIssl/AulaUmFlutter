@@ -39,8 +39,8 @@ class _MyHomePageState extends State<MyHomePage> {
   ];
 
   void jogar(String escolhaJogador) {
-    Random random = Random();
-    String escolhaDoApp = opcoes[random.nextInt(opcoes.length)];
+    final random = Random();
+    final escolhaDoApp = opcoes[random.nextInt(opcoes.length)];
     String resultado = 'empatou';
 
     if (escolhaJogador == escolhaDoApp) {

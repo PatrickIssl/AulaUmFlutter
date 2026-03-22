@@ -14,11 +14,11 @@ class TelaDois extends StatelessWidget {
 
   String imagemResultado() {
     if (resultado == 'venceu') {
-      return 'assets/images/icons8-vitória-48.png';
+      return 'assets/images/icons8-vit\u00f3ria-48.png';
     } else if (resultado == 'perdeu') {
       return 'assets/images/icons8-perder-48.png';
     } else {
-      return 'assets/images/icons8-aperto-de-mãos-100.png';
+      return 'assets/images/icons8-aperto-de-m\u00e3os-100.png';
     }
   }
 
